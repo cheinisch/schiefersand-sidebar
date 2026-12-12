@@ -7,7 +7,7 @@
  * Dashboard-Hülle (hui-root) ein; ändert sich diese, erscheint die Leiste nicht mehr.
  */
 (() => {
-    const VERSION = '0.1.0';
+    const VERSION = '0.2.0';
     const KEY = 'schiefersand_sidebar';
     const CARD = 'schiefersand-sidebar-card';
     const NARROW = 870;
@@ -41,7 +41,8 @@
         mounted = { root, view, host, style, card, config, observer, hass: null, theme: null };
     }
 
-    // Links neben die Seite. Auf schmalen Bildschirmen oben, unten liegt der Umschalter von Home Assistant
+    // Links neben die Seite. Auf schmalen Bildschirmen schwebt sie unten in der Mitte. Home Assistant
+    // richtet seinen Umschalter am unteren Rand aus, ein größerer Randabstand schiebt ihn darüber.
     function place() {
         if (!mounted) return;
         const { root, view, host, style, card, config } = mounted;
@@ -50,11 +51,13 @@
         const narrow = rect.width < NARROW;
         const width = Number(config.width) || 250;
         card.toggleAttribute('narrow', narrow);
+        const inset = 'var(--app-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))';
         const header = root.shadowRoot.querySelector('.header');
         const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 56;
         const css = narrow
-            ? `#schiefersand-sidebar { position: fixed; z-index: 3; left: ${rect.left}px; width: ${rect.width}px; top: ${top}px; box-sizing: border-box; padding: 6px 8px; background: var(--primary-background-color); }
-               hui-view-container { padding-top: ${top + (host.offsetHeight || 66)}px !important; }`
+            ? `#schiefersand-sidebar { position: fixed; z-index: 3; left: ${rect.left + rect.width / 2}px; transform: translateX(-50%); width: ${Math.min(rect.width - 16, 480)}px; bottom: calc(${inset} + 8px); }
+               #schiefersand-sidebar ${CARD} { display: block; --ha-card-box-shadow: 0 4px 16px rgba(0, 0, 0, .28); }
+               hui-view-container { --safe-area-inset-bottom: calc(${inset} + ${(host.offsetHeight || 60) + 8}px) !important; }`
             : `#schiefersand-sidebar { position: fixed; z-index: 3; left: ${rect.left}px; width: ${width}px; top: ${top}px; bottom: 0; overflow-y: auto; box-sizing: border-box; padding: 12px 4px 12px 12px; scrollbar-width: none; }
                #schiefersand-sidebar ${CARD} { display: block; min-height: 100%; --ha-card-border-radius: 22px; }
                hui-view-container { padding-left: ${width}px !important; }`;

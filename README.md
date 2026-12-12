@@ -38,8 +38,8 @@ views:
 
 Ein vollständiges Beispiel steht in [`examples/dashboard.yaml`](examples/dashboard.yaml).
 
-Auf schmalen Bildschirmen wird aus der Leiste eine Navigation unter der Kopfzeile. Räume und Personen
-sind dort ausgeblendet.
+Auf schmalen Bildschirmen wird aus der Leiste eine Navigation am unteren Rand (dafür Cards ab 0.4.1).
+Räume und Personen sind dort ausgeblendet.
 
 ## Hinweis
 
