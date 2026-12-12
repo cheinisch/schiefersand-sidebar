@@ -7,7 +7,7 @@
  * Dashboard-Hülle (hui-root) ein; ändert sich diese, erscheint die Leiste nicht mehr.
  */
 (() => {
-    const VERSION = '0.2.0';
+    const VERSION = '0.3.0';
     const KEY = 'schiefersand_sidebar';
     const CARD = 'schiefersand-sidebar-card';
     const NARROW = 870;
@@ -51,6 +51,7 @@
         const narrow = rect.width < NARROW;
         const width = Number(config.width) || 250;
         card.toggleAttribute('narrow', narrow);
+        card.toggleAttribute('dock', narrow);
         const inset = 'var(--app-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))';
         const header = root.shadowRoot.querySelector('.header');
         const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 56;
