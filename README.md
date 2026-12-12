@@ -8,9 +8,11 @@ Editor von Home Assistant bearbeiten.
 
 ## Voraussetzungen
 
-- [Schiefersand Cards](https://github.com/cheinisch/schiefersand-cards) ab 0.4.0 (liefert die Leiste selbst)
+Die Leiste läuft eigenständig. Für das gezeigte Aussehen:
+
+- [Schiefersand Cards](https://github.com/cheinisch/schiefersand-cards) ab 0.4.0 für die Karten,
 - [Schiefersand Theme](https://github.com/cheinisch/schiefersand-theme) und
-  [Schiefersand Icons](https://github.com/cheinisch/schiefersand-icons) für das gezeigte Aussehen
+  [Schiefersand Icons](https://github.com/cheinisch/schiefersand-icons)
 
 ## Installation
 
@@ -38,7 +40,7 @@ views:
 
 Ein vollständiges Beispiel steht in [`examples/dashboard.yaml`](examples/dashboard.yaml).
 
-Auf schmalen Bildschirmen wird aus der Leiste eine Navigation am unteren Rand (dafür Cards ab 0.5.0)
+Auf schmalen Bildschirmen wird aus der Leiste eine Navigation am unteren Rand
 mit den ersten vier Seiten und einem Menü, das alle Seiten, Räume und Personen auflistet.
 
 ## Hinweis
