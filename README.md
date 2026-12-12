@@ -1,54 +1,52 @@
 # Schiefersand Sidebar
 
-Eine Seitenleiste mit Uhr, Navigation, Räumen und Personen links neben allen Seiten eines
-Home-Assistant-Dashboards. Die Seiten selbst bleiben normale Ansichten und lassen sich mit dem
-Editor von Home Assistant bearbeiten.
+A sidebar with clock, navigation, rooms and persons to the left of all pages of a Home Assistant
+dashboard. The pages themselves remain regular views and can be edited with the Home Assistant editor.
 
-![Dashboard mit Seitenleiste](images/sidebar.png)
+![Dashboard with sidebar](images/sidebar.png)
 
-## Voraussetzungen
+## Requirements
 
-Die Leiste läuft eigenständig. Für das gezeigte Aussehen:
+The sidebar works on its own. For the look shown here:
 
-- [Schiefersand Cards](https://github.com/cheinisch/schiefersand-cards) ab 0.4.0 für die Karten,
-- [Schiefersand Theme](https://github.com/cheinisch/schiefersand-theme) und
+- [Schiefersand Cards](https://github.com/cheinisch/schiefersand-cards) 0.4.0 or later for the cards,
+- [Schiefersand Theme](https://github.com/cheinisch/schiefersand-theme) and
   [Schiefersand Icons](https://github.com/cheinisch/schiefersand-icons)
 
 ## Installation
 
-In HACS als benutzerdefiniertes Repository vom Typ **Dashboard** hinzufügen, herunterladen und den
-Browser neu laden.
+Add it in HACS as a custom repository of type **Dashboard**, download it and reload the browser.
 
-## Einrichten
+## Setup
 
-Die Leiste erscheint nur bei Dashboards, deren Konfiguration den Schlüssel `schiefersand_sidebar`
-enthält. Er gehört im Raw-Konfigurationseditor auf die oberste Ebene, neben `views`:
+The sidebar only appears on dashboards whose configuration contains the key `schiefersand_sidebar`.
+It goes on the top level in the raw configuration editor, next to `views`:
 
 ```yaml
 schiefersand_sidebar:
   theme: Schiefersand
   width: 250
   items:
-    - { name: Übersicht, path: uebersicht, icon: sand:layout-grid }
+    - { name: Overview, path: overview, icon: sand:layout-grid }
   rooms:
-    - { name: Wohnzimmer, path: wohnzimmer, temperature: sensor.wohnzimmer_temperatur, lights: [light.wohnzimmer] }
+    - { name: Living room, path: living-room, temperature: sensor.living_room_temperature, lights: [light.living_room] }
   persons:
     - person.alex
 views:
   - ...
 ```
 
-Ein vollständiges Beispiel steht in [`examples/dashboard.yaml`](examples/dashboard.yaml).
+A complete example is in [`examples/dashboard.yaml`](examples/dashboard.yaml).
 
-Auf schmalen Bildschirmen wird aus der Leiste eine Navigation am unteren Rand
-mit den ersten vier Seiten und einem Menü, das alle Seiten, Räume und Personen auflistet.
+On narrow screens the sidebar turns into a navigation bar at the bottom with the first four pages
+and a menu that lists all pages, rooms and persons.
 
-## Hinweis
+## Note
 
-Home Assistant hat für eine solche Leiste keine offizielle Schnittstelle. Das Modul hängt sich in die
-Dashboard-Hülle ein. Ändert ein Update deren Aufbau, erscheint die Leiste nicht mehr; die Karten des
-Dashboards bleiben nutzbar. Getestet mit Home Assistant 2026.12.
+Home Assistant has no official interface for a sidebar like this. The module hooks into the dashboard
+shell. If an update changes its structure, the sidebar no longer appears; the cards of the dashboard
+remain usable. Tested with Home Assistant 2026.12.
 
-## Lizenz
+## License
 
-Siehe [LICENSE](LICENSE).
+See [LICENSE](LICENSE).
