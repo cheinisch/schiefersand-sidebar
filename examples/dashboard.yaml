@@ -1,0 +1,72 @@
+# Seitenleiste links, rechts Kalender über die Abschnitte-Ansicht. Entitäten sind Platzhalter.
+title: Zuhause
+schiefersand_sidebar:
+  theme: Schiefersand
+  width: 250
+  items:
+    - { name: Übersicht, path: uebersicht, icon: sand:layout-grid }
+    - { name: Wohnzimmer, path: wohnzimmer, icon: sand:sofa }
+  rooms:
+    - { name: Wohnzimmer, path: wohnzimmer, temperature: sensor.wohnzimmer_temperatur, lights: [light.wohnzimmer] }
+    - { name: Küche, path: kueche, temperature: sensor.kueche_temperatur, lights: [light.kueche] }
+  persons:
+    - person.alex
+    - person.sam
+views:
+  - title: Übersicht
+    path: uebersicht
+    type: sections
+    theme: Schiefersand
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: custom:schiefersand-greeting-card
+            weather: weather.zuhause
+            grid_options: { columns: full }
+          - type: custom:schiefersand-weather-card
+            entity: weather.zuhause
+            large: true
+            grid_options: { columns: 12 }
+          - type: custom:schiefersand-scene-card
+            large: true
+            entities:
+              - { entity: scene.abend, name: Abend, icon: sand:sunset }
+              - { entity: scene.gute_nacht, name: Gute Nacht, icon: sand:moon }
+            grid_options: { columns: 12 }
+          - type: custom:schiefersand-room-card
+            layout: tile
+            name: Wohnzimmer
+            icon: sand:sofa
+            temperature: sensor.wohnzimmer_temperatur
+            lights: [light.wohnzimmer]
+            navigation_path: wohnzimmer
+            grid_options: { columns: 6 }
+          - type: custom:schiefersand-room-card
+            layout: tile
+            name: Küche
+            icon: sand:utensils
+            temperature: sensor.kueche_temperatur
+            lights: [light.kueche]
+            navigation_path: kueche
+            grid_options: { columns: 6 }
+    sidebar:
+      content_label: Übersicht
+      sidebar_label: Termine
+      sections:
+        - type: grid
+          cards:
+            - type: custom:schiefersand-agenda-card
+              entities: [calendar.familie]
+              grid_options: { columns: full }
+  - title: Wohnzimmer
+    path: wohnzimmer
+    type: sections
+    subview: true
+    theme: Schiefersand
+    sections:
+      - type: grid
+        cards:
+          - type: custom:schiefersand-temperature-card
+            entity: sensor.wohnzimmer_temperatur
